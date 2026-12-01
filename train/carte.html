@@ -1,6 +1,28 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta name="robots" content="noindex, nofollow">
+<head><meta name="robots" content="noindex, nofollow"><script>(function(){
+var h = "03572c39c1b5d657c0a587bab246b675d26e670a09a20fc8446acb813b23b954";
+function sha256(s) {
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+  });
+}
+if (sessionStorage.getItem('het_ok') === h) return;
+document.documentElement.style.display = 'none';
+(function essayer() {
+  var m = prompt('Accès restreint — mot de passe :');
+  if (m === null) {
+    document.documentElement.innerHTML = '<head><meta charset="utf-8"><title>Accès refusé</title></head><body style="font:15px Segoe UI,Arial,sans-serif;padding:40px;color:#25303B;background:#F5F9FF">Accès refusé. <a href="#" onclick="location.reload();return false">Réessayer</a><a href="../index.html" style="position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:99999;background:#64B5F6;color:#25303B;font:600 13px 'Segoe UI',Arial,sans-serif;padding:6px 12px;border-radius:4px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.25)">&lt;- Accueil</a>
+</body>';
+    return;
+  }
+  sha256(m).then(function(h2) {
+    if (h2 === h) { sessionStorage.setItem('het_ok', h); document.documentElement.style.display = ''; }
+    else { alert('Mot de passe incorrect.'); essayer(); }
+  });
+})();
+})();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carte temps reel - Transilien / RER C</title>
@@ -360,6 +382,5 @@ rech.addEventListener('keydown', function(e){
   document.addEventListener('mousedown', hide, true);
 })();
 </script>
-<a href="../index.html" style="position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:99999;background:#64B5F6;color:#25303B;font:600 13px 'Segoe UI',Arial,sans-serif;padding:6px 12px;border-radius:4px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.25)">&lt;- Accueil</a>
 </body>
 </html>
